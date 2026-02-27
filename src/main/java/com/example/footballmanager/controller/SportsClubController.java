@@ -57,7 +57,7 @@ public class SportsClubController {
         SportsClub club = service.findById(id);
         model.addAttribute("club", club);
 
-        // Создаем пустого игрока для формы добавления прямо на странице клуба
+        // Создаем пустого игрока
         model.addAttribute("newPlayer", new com.example.footballmanager.model.Player());
 
         return "club-details";
