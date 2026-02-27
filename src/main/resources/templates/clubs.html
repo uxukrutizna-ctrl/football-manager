@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Football Manager</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f4f7f6; }
+        .card { border: none; border-radius: 12px; }
+        .table { vertical-align: middle; }
+        .club-logo { width: 40px; height: 40px; object-fit: contain; }
+    </style>
+</head>
+<body>
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-end mb-3">
+        <div sec:authorize="isAuthenticated()">
+            <span class="me-3 fw-bold" sec:authentication="name">User</span>
+            <form th:action="@{/logout}" method="post" class="d-inline">
+                <button type="submit" class="btn btn-sm btn-outline-danger">🚪 Выйти</button>
+            </form>
+        </div>
+        <div sec:authorize="!isAuthenticated()">
+            <a th:href="@{/login}" class="btn btn-sm btn-success">🔑 Войти как Админ</a>
+        </div>
+    </div>
+
+    <div class="mb-4 text-center">
+        <a th:href="@{/clubs}" class="btn btn-success me-2">Управление Клубами</a>
+        <a th:href="@{/players}" class="btn btn-outline-primary">Управление Игроками</a>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-12 text-center">
+            <h1 class="display-5 fw-bold text-success">⚽ Футбольные Клубы</h1>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-4" sec:authorize="hasRole('ADMIN')">
+            <div class="card shadow-sm border-success">
+                <div class="card-body">
+                    <h4 class="card-title mb-4">➕ Добавить клуб</h4>
+                    <form th:action="@{/clubs/save}" th:object="${newClub}" method="post">
+                        <div class="mb-3">
+                            <label class="form-label text-secondary">Название клуба</label>
+                            <input type="text" class="form-control" th:field="*{name}" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-secondary">Город</label>
+                            <input type="text" class="form-control" th:field="*{city}" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label text-secondary">Стадион</label>
+                            <input type="text" class="form-control" th:field="*{stadium}" />
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label text-secondary">Логотип (URL)</label>
+                            <input type="url" class="form-control" th:field="*{logoUrl}" />
+                        </div>
+                        <button type="submit" class="btn btn-success w-100 fw-bold">Сохранить</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div th:classappend="${#authorization.expression('hasRole(''ADMIN'')')} ? 'col-md-8' : 'col-md-12'">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="card-title mb-4">📋 Список команд</h4>
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered">
+                            <thead class="table-dark">
+                            <tr>
+                                <th width="10%" class="text-center">Лого</th>
+                                <th>Название</th>
+                                <th>Город</th>
+                                <th>Стадион</th>
+                                <th width="25%" class="text-center">Действия</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="club : ${clubs}">
+                                <td class="text-center">
+                                    <img th:if="${club.logoUrl != null and !club.logoUrl.isEmpty()}" th:src="${club.logoUrl}" class="club-logo" alt="Лого">
+                                    <span th:unless="${club.logoUrl != null and !club.logoUrl.isEmpty()}">🛡️</span>
+                                </td>
+                                <td th:text="${club.name}" class="fw-bold">Real Madrid</td>
+                                <td th:text="${club.city}">Madrid</td>
+                                <td th:text="${club.stadium}">Santiago Bernabeu</td>
+                                <td class="text-center">
+                                    <a th:href="@{/clubs/{id}(id=${club.id})}" class="btn btn-sm btn-info text-white">👥 Состав</a>
+
+                                    <span sec:authorize="hasRole('ADMIN')">
+                                            <a th:href="@{/clubs/edit/{id}(id=${club.id})}" class="btn btn-sm btn-outline-primary">✏️</a>
+                                            <a th:href="@{/clubs/delete/{id}(id=${club.id})}" class="btn btn-sm btn-outline-danger">🗑️</a>
+                                        </span>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

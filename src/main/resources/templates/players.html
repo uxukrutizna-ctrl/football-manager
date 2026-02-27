@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <title>Управление игроками</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>body { background-color: #f4f7f6; }</style>
+</head>
+<body>
+<div class="container mt-4">
+
+  <div class="d-flex justify-content-end mb-3">
+    <div sec:authorize="isAuthenticated()">
+      <span class="me-3 fw-bold" sec:authentication="name">User</span>
+      <form th:action="@{/logout}" method="post" class="d-inline">
+        <button type="submit" class="btn btn-sm btn-outline-danger">🚪 Выйти</button>
+      </form>
+    </div>
+    <div sec:authorize="!isAuthenticated()">
+      <a th:href="@{/login}" class="btn btn-sm btn-success">🔑 Войти как Админ</a>
+    </div>
+  </div>
+
+  <div class="mb-4 text-center">
+    <a th:href="@{/clubs}" class="btn btn-outline-success me-2">Управление Клубами</a>
+    <a th:href="@{/players}" class="btn btn-primary">Управление Игроками</a>
+  </div>
+
+  <h2 class="text-center mb-4 text-primary">🏃‍♂️ Игроки</h2>
+
+  <div class="row">
+    <div class="col-md-4 mb-4">
+      <div class="card shadow-sm border-primary">
+        <div class="card-body">
+          <h5 class="card-title text-primary mb-3">🔍 Поиск игрока</h5>
+          <form th:action="@{/players}" method="get">
+            <div class="mb-3">
+              <label class="form-label text-secondary">Имя игрока</label>
+              <input type="text" class="form-control" name="name" th:value="${searchName}" />
+            </div>
+            <div class="mb-3">
+              <label class="form-label text-secondary">Позиция</label>
+              <input type="text" class="form-control" name="position" th:value="${searchPosition}" />
+            </div>
+            <div class="mb-4">
+              <label class="form-label text-secondary">Клуб</label>
+              <select class="form-select" name="clubId">
+                <option value="">Все клубы</option>
+                <option th:each="club : ${clubs}" th:value="${club.id}" th:text="${club.name}" th:selected="${club.id == searchClubId}"></option>
+              </select>
+            </div>
+            <div class="d-flex justify-content-between">
+              <a th:href="@{/players}" class="btn btn-outline-secondary">Сбросить</a>
+              <button type="submit" class="btn btn-primary px-4">Найти</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-8">
+      <div class="card shadow-sm">
+        <div class="card-body table-responsive">
+          <table class="table table-hover table-bordered align-middle">
+            <thead class="table-dark">
+            <tr>
+              <th>Имя</th>
+              <th>Позиция</th>
+              <th>Клуб</th>
+              <th class="text-center" sec:authorize="hasRole('ADMIN')">Действия</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="player : ${players}">
+              <td th:text="${player.name}" class="fw-bold">Имя</td>
+              <td th:text="${player.position}">Позиция</td>
+              <td th:text="${player.sportsClub != null ? player.sportsClub.name : 'Без клуба'}">Клуб</td>
+              <td class="text-center" sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/players/edit/{id}(id=${player.id})}" class="btn btn-sm btn-outline-primary">✏️</a>
+                <a th:href="@{/players/delete/{id}(id=${player.id})}" class="btn btn-sm btn-outline-danger">🗑️</a>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
