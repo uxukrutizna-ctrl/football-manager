@@ -29,7 +29,7 @@
   </div>
 
   <div class="row">
-    <div class="col-md-4 mb-4" sec:authorize="hasRole('ADMIN')">
+    <div class="col-md-4 mb-4" sec:authorize="hasRole('ROLE_ADMIN')">
       <div class="card shadow-sm">
         <div class="card-body">
           <h5 class="card-title">➕ Добавить игрока</h5>
@@ -49,7 +49,7 @@
       </div>
     </div>
 
-    <div th:classappend="${#authorization.expression('hasRole(''ADMIN'')')} ? 'col-md-8' : 'col-md-12'">
+    <div th:classappend="${#authorization.expression('hasRole(''ROLE_ADMIN'')')} ? 'col-md-8' : 'col-md-12'">
       <div class="card shadow-sm">
         <div class="card-body">
           <h4 class="card-title mb-4">👥 Текущий состав</h4>
@@ -59,14 +59,14 @@
               <tr>
                 <th>Имя</th>
                 <th>Позиция</th>
-                <th width="15%" class="text-center" sec:authorize="hasRole('ADMIN')">Действия</th>
+                <th width="15%" class="text-center" sec:authorize="hasRole('ROLE_ADMIN')">Действия</th>
               </tr>
               </thead>
               <tbody>
               <tr th:each="player : ${club.players}">
                 <td th:text="${player.name}" class="fw-bold">Имя</td>
                 <td th:text="${player.position}">Позиция</td>
-                <td class="text-center" sec:authorize="hasRole('ADMIN')">
+                <td class="text-center" sec:authorize="hasRole('ROLE_ADMIN')">
                   <a th:href="@{/players/delete/{id}(id=${player.id})}" class="btn btn-sm btn-outline-danger">🗑️</a>
                 </td>
               </tr>

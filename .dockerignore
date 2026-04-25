@@ -1,0 +1,10 @@
+target
+.mvn
+.idea
+*.iml
+data
+uploads
+*.log
+node_modules
+**/.git
+

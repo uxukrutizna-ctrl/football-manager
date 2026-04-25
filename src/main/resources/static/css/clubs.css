@@ -1,0 +1,126 @@
+.root-theme {
+  --brand-primary: #0d6efd;
+  --brand-dark: #0b5ed7;
+  --muted: #6b7280;
+  --bg-light: #f4f6f8;
+}
+
+/* Styles for clubs page and shared components */
+.hero-section {
+  /* Use local SVG hero background. We keep a very light overlay to preserve contrast */
+  background: url('/images/hero-bg.svg') center/cover no-repeat;
+  padding: 88px 0 56px 0;
+  color: #fff;
+  position: relative;
+}
+.hero-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(3,37,65,0.28), rgba(3,37,65,0.28));
+  pointer-events: none;
+}
+.hero-section .container { position: relative; z-index: 2; }
+.hero-section h1 { color: #fff; text-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+.hero-section .hero-content {
+  max-width: 900px;
+}
+.hero-section h1 {
+  font-weight: 700;
+  letter-spacing: -1px;
+}
+.hero-section p {
+  opacity: 0.95;
+}
+
+.clubs-toolbar {
+  margin-top: -20px; /* lift toolbar slightly above list for visual layering */
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 6; /* ensure toolbar/buttons are above hero overlay */
+}
+
+.search-input {
+  min-width: 240px;
+}
+
+.clubs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.club-card {
+  overflow: hidden;
+  border-radius: 12px;
+  border: 0;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.club-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(12, 30, 60, 0.12);
+}
+.club-logo {
+  height: 160px;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* admin media thumbnails */
+.admin-media img {
+  border-radius: 6px;
+  box-shadow: 0 6px 18px rgba(12, 30, 60, 0.06);
+}
+.club-body {
+  padding: 1rem 1rem 1.25rem 1rem;
+}
+.club-meta {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+.club-actions {
+  margin-top: 0.75rem;
+}
+
+.no-results {
+  text-align: center;
+  padding: 40px 0;
+  color: #6b7280;
+}
+
+@media (max-width: 576px) {
+  .hero-section { padding: 48px 0; }
+  .club-logo { height: 120px; }
+}
+
+/* small helpers */
+.hidden { display: none !important; }
+
+/* Theme overrides */
+.navbar {
+  background-color: #ffffff !important;
+}
+.navbar .nav-link { color: var(--brand-dark) !important; }
+.navbar .nav-link:hover { color: var(--brand-primary) !important; }
+.navbar-brand { color: var(--brand-primary) !important; font-weight:700; }
+
+.btn-primary {
+  background-color: var(--brand-primary) !important;
+  border-color: var(--brand-primary) !important;
+  color: #fff !important;
+  box-shadow: 0 6px 14px rgba(13,110,253,0.15);
+  opacity: 1 !important;
+}
+.btn-primary:hover {
+  background-color: var(--brand-dark) !important;
+  border-color: var(--brand-dark) !important;
+  color: #fff !important;
+}
+
+.btn-primary:disabled, .btn-primary.disabled {
+  opacity: 0.65 !important;
+}
+
+body { background-color: var(--bg-light); }
+
